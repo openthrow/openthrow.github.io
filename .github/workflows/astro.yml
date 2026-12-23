@@ -72,6 +72,9 @@ jobs:
             --site "${{ steps.pages.outputs.origin }}" \
             --base "${{ steps.pages.outputs.base_path }}"
         working-directory: ${{ env.BUILD_PATH }}
+      # landing/ is built in a private repo. It replaces the docs home page and adds /blog.
+      - name: Add the landing page and blog
+        run: cp -r landing/. ${{ env.BUILD_PATH }}/dist/
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
